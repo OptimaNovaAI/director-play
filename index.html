@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Director Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#080B0F;
+    --obsidian:#0D1217;
+    --panel:#141B22;
+    --panel-2:#1A232C;
+    --line:rgba(233,201,122,.14);
+    --line-soft:rgba(255,255,255,.07);
+    --ice:#ECEFF3;
+    --mist:#97A4B1;
+    --mist-dim:#6C7884;
+    --gold:#E3B65A;
+    --gold-bright:#F4D283;
+    --gold-deep:#A9802F;
+    --jade:#62CBA1;
+    --steel:#74AEDD;
+    --rose:#E08AA6;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    background:var(--void);
+    color:var(--ice);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 26px}
+  ::selection{background:rgba(227,182,90,.28);color:#fff}
+
+  .mono{font-family:var(--mono)}
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold);font-weight:500;display:inline-block
+  }
+  .seclabel{
+    font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:18px
+  }
+  .seclabel::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;padding:30px 0 76px;overflow:hidden;
+    background:
+      radial-gradient(80% 90% at 78% -10%, rgba(227,182,90,.16), transparent 60%),
+      radial-gradient(70% 80% at 10% 110%, rgba(116,174,221,.07), transparent 55%),
+      linear-gradient(180deg,#0A0E13 0%, var(--void) 100%);
+  }
+  .hero::before{ /* chessboard texture */
+    content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+    background-image:conic-gradient(from 90deg,rgba(255,255,255,.018) 0 25%,transparent 0 50%,rgba(255,255,255,.018) 0 75%,transparent 0);
+    background-size:62px 62px;
+    -webkit-mask-image:radial-gradient(120% 100% at 70% 0%,#000 30%,transparent 78%);
+    mask-image:radial-gradient(120% 100% at 70% 0%,#000 30%,transparent 78%);
+  }
+  .hero>.wrap{position:relative;z-index:2}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:26px 0 56px;gap:18px;flex-wrap:wrap}
+  .ident{display:flex;align-items:center;gap:13px}
+  .mark{
+    width:30px;height:30px;flex:none;position:relative;transform:rotate(45deg);
+    border:1.5px solid var(--gold);border-radius:5px;
+    display:grid;place-items:center
+  }
+  .mark::after{content:"";width:9px;height:9px;background:var(--gold);border-radius:2px;box-shadow:0 0 14px rgba(227,182,90,.7)}
+  .ident .nm{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);font-weight:500;line-height:1.3}
+  .ident .nm span{display:block;color:var(--mist-dim);font-size:10.5px;letter-spacing:.26em}
+  .live{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);
+    display:flex;align-items:center;gap:8px
+  }
+  .live .blip{width:7px;height:7px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 0 rgba(98,203,161,.6);animation:blip 2.6s infinite}
+  @keyframes blip{0%{box-shadow:0 0 0 0 rgba(98,203,161,.55)}70%{box-shadow:0 0 0 7px rgba(98,203,161,0)}100%{box-shadow:0 0 0 0 rgba(98,203,161,0)}}
+
+  h1.lede{
+    font-family:var(--serif);font-weight:400;font-size:clamp(42px,8.2vw,86px);line-height:.96;
+    letter-spacing:-.022em;color:var(--ice);max-width:14ch
+  }
+  h1.lede .g{font-style:italic;font-weight:500;color:var(--gold);
+    background:linear-gradient(92deg,var(--gold-bright),var(--gold) 60%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero .sub{margin-top:26px;font-size:18px;line-height:1.6;color:var(--mist);max-width:52ch}
+  .hero .sub b{color:var(--ice);font-weight:600}
+  .chips{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ice);
+    border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:rgba(227,182,90,.04)
+  }
+  .chip b{color:var(--gold);font-weight:500}
+
+  /* thesis ribbon */
+  .ribbon{
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+    background:linear-gradient(90deg,rgba(227,182,90,.05),transparent 70%);
+  }
+  .ribbon .wrap{padding:18px 26px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+  .ribbon b{color:var(--gold);font-weight:600}
+
+  /* ---------------- SECTION FRAME ---------------- */
+  section{padding:64px 0;position:relative}
+  .h2{font-family:var(--serif);font-weight:600;font-size:clamp(27px,4.6vw,38px);line-height:1.08;letter-spacing:-.015em;color:var(--ice)}
+  .h2 em{font-style:italic;color:var(--gold)}
+  .lead{color:var(--mist);font-size:16.5px;margin-top:14px;max-width:62ch}
+
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line-soft) 20%,var(--line-soft) 80%,transparent);max-width:940px;margin:0 auto}
+
+  /* ---------------- PRIORITY ONE ---------------- */
+  .priority{
+    position:relative;border-radius:22px;padding:2px;margin-top:8px;
+    background:linear-gradient(150deg,rgba(227,182,90,.55),rgba(227,182,90,.08) 40%,transparent 70%);
+  }
+  .priority-in{
+    border-radius:21px;padding:40px 38px 34px;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(227,182,90,.10), transparent 55%),
+      linear-gradient(160deg,#161E26,#0F151B);
+    position:relative;overflow:hidden
+  }
+  .priority-in::after{
+    content:"01";position:absolute;right:24px;bottom:-26px;font-family:var(--serif);font-style:italic;
+    font-size:180px;font-weight:700;color:rgba(227,182,90,.05);line-height:1;pointer-events:none
+  }
+  .ptag{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .ptag .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(227,182,90,.13);animation:ppulse 2.4s infinite}
+  @keyframes ppulse{0%,100%{box-shadow:0 0 0 4px rgba(227,182,90,.13)}50%{box-shadow:0 0 0 9px rgba(227,182,90,.03)}}
+  .ptag span{font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .priority h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,42px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px;position:relative;z-index:1}
+  .priority p{color:var(--mist);font-size:16px;max-width:60ch;margin-bottom:16px;position:relative;z-index:1}
+  .priority p em{color:var(--ice);font-style:italic}
+  .whybox{
+    background:rgba(255,255,255,.025);border:1px solid var(--line-soft);border-left:3px solid var(--gold);
+    border-radius:12px;padding:18px 20px;position:relative;z-index:1
+  }
+  .whybox p{margin:0;font-size:15.5px;color:var(--mist)}
+  .whybox b{color:var(--ice);font-weight:600}
+
+  .say{
+    margin-top:18px;border-radius:14px;padding:20px 22px;position:relative;z-index:1;
+    background:linear-gradient(135deg,#0B0F14,#0E141A);border:1px solid var(--line);
+  }
+  .say .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;display:block;margin-bottom:11px}
+  .say q{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--gold-bright);quotes:"\201C""\201D"}
+  .say q::before{content:open-quote;opacity:.5}.say q::after{content:close-quote;opacity:.5}
+  .kicker{margin-top:18px;font-size:15.5px;color:var(--mist);position:relative;z-index:1}
+  .kicker b{color:var(--ice);font-weight:700}
+
+  /* ---------------- INSIGHT CARDS ---------------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .card{
+    background:linear-gradient(160deg,var(--panel),#10161C);border:1px solid var(--line-soft);
+    border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s
+  }
+  .card::before{content:"";position:absolute;top:0;left:26px;right:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+  .card:hover{border-color:var(--line);transform:translateY(-3px)}
+  .card .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:13px}
+  .card h4{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+  .card p{color:var(--mist);font-size:15px}
+  .card p em{color:var(--ice);font-style:italic}
+  .wide{margin-top:18px}
+
+  /* ---------------- BOARD STATE (signature) ---------------- */
+  .board-shell{
+    margin-top:8px;border-radius:20px;border:1px solid var(--line-soft);overflow:hidden;
+    background:
+      radial-gradient(60% 80% at 50% 40%, rgba(227,182,90,.06), transparent 70%),
+      linear-gradient(160deg,#10161C,#0B0F14);
+  }
+  .board-cap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap;gap:10px}
+  .board-cap .t{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .board-cap .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--mist-dim)}
+  .board-svg{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;padding:16px 24px 20px;border-top:1px solid var(--line-soft)}
+  .legend .li{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--mist)}
+  .legend .sw{width:22px;height:0;border-top:2px solid var(--gold)}
+  .legend .sw.dash{border-top:2px dashed var(--mist-dim)}
+
+  /* advocate flip cards */
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+  .flip{perspective:1500px;min-height:236px;cursor:pointer;outline:none}
+  .flip:focus-visible .flip-in{box-shadow:0 0 0 2px var(--gold)}
+  .flip-in{position:relative;width:100%;height:100%;min-height:236px;transition:transform .65s cubic-bezier(.4,.15,.2,1);transform-style:preserve-3d;border-radius:16px}
+  .flip.open .flip-in{transform:rotateY(180deg)}
+  .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+  .fc-front{background:linear-gradient(160deg,var(--panel),#10161C);border:1px solid var(--line-soft);justify-content:space-between}
+  .fc-front::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.45}
+  .piece{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold-deep);text-transform:uppercase}
+  .aname{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:-.01em;margin-top:4px}
+  .arole{font-size:13.5px;color:var(--mist);margin-top:3px;line-height:1.4}
+  .stat{font-family:var(--mono);display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:6px 12px;border-radius:999px;margin-top:16px;align-self:flex-start;border:1px solid}
+  .stat .d{width:7px;height:7px;border-radius:50%}
+  .st-won{color:var(--jade);border-color:rgba(98,203,161,.35);background:rgba(98,203,161,.07)}.st-won .d{background:var(--jade)}
+  .st-build{color:var(--gold);border-color:var(--line);background:rgba(227,182,90,.06)}.st-build .d{background:var(--gold)}
+  .st-key{color:var(--steel);border-color:rgba(116,174,221,.32);background:rgba(116,174,221,.06)}.st-key .d{background:var(--steel)}
+  .turn{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mist-dim);display:flex;align-items:center;gap:7px;padding-top:14px}
+  .turn svg{width:13px;height:13px;stroke:var(--gold)}
+  .fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,#1B232C,#11171E);border:1px solid var(--line)}
+  .fc-back .bl{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:11px}
+  .fc-back .bn{font-family:var(--serif);font-weight:600;font-size:20px;margin-bottom:9px}
+  .fc-back p{font-size:14px;color:var(--mist);line-height:1.5}
+  .fc-back p em{color:var(--ice);font-style:italic}
+  .fc-back .mv{margin-top:auto;padding-top:13px;border-top:1px solid var(--line-soft);font-size:13.5px;color:var(--ice)}
+  .fc-back .mv b{color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px;font-weight:600}
+
+  /* ---------------- ACCORDIONS ---------------- */
+  .acc{border:1px solid var(--line-soft);border-radius:14px;background:linear-gradient(160deg,var(--panel),#10161C);margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+  .acc[open]{border-color:var(--line)}
+  .acc summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;gap:16px;user-select:none}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:14px}
+  .acc .ix{flex:none;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--gold);width:34px}
+  .acc .stt{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-.01em;color:var(--ice);flex:1;line-height:1.3}
+  .acc .to{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist-dim);border:1px solid var(--line-soft);padding:4px 11px;border-radius:999px;white-space:nowrap}
+  .acc .pm{flex:none;width:16px;height:16px;position:relative;margin-left:8px}
+  .acc .pm::before,.acc .pm::after{content:"";position:absolute;background:var(--gold);border-radius:2px;transition:transform .25s}
+  .acc .pm::before{top:7px;left:0;width:16px;height:2px}
+  .acc .pm::after{top:0;left:7px;width:2px;height:16px}
+  .acc[open] .pm::after{transform:scaleY(0)}
+  .acc .bd{padding:0 22px 22px 72px}
+  .acc .bd p{font-size:15px;color:var(--mist);margin-bottom:12px}
+  .acc .bd p em{color:var(--ice);font-style:italic}
+  .saybox{border-radius:11px;padding:17px 19px;background:linear-gradient(135deg,#0B0F14,#0E141A);border:1px solid var(--line)}
+  .saybox .who{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;display:block;margin-bottom:9px}
+  .saybox q{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.45;color:var(--gold-bright);quotes:"\201C""\201D"}
+  .saybox q::before{content:open-quote;opacity:.5}.saybox q::after{content:close-quote;opacity:.5}
+  .fwtext{font-size:15px;color:var(--mist)}
+  .fwtext b{color:var(--ice);font-weight:600}
+  .fwmark{flex:none;font-family:var(--serif);font-size:20px;color:var(--gold);width:34px;line-height:1}
+
+  /* ---------------- CHECKLIST ---------------- */
+  .prog{display:flex;align-items:center;gap:14px;margin:6px 0 28px}
+  .prog .track{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
+  .prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold) 60%,var(--gold-bright));border-radius:999px;transition:width .45s cubic-bezier(.4,.15,.2,1);box-shadow:0 0 12px rgba(227,182,90,.4)}
+  .prog .pct{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold);min-width:54px;text-align:right}
+  .task{display:flex;gap:18px;align-items:flex-start;padding:20px 6px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:background .2s}
+  .task:last-child{border-bottom:none}
+  .task:hover{background:rgba(255,255,255,.015)}
+  .ck{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--gold-deep);margin-top:2px;display:grid;place-items:center;transition:.25s;background:transparent}
+  .ck svg{width:13px;height:13px;opacity:0;transform:scale(.4);transition:.25s;stroke:var(--void)}
+  .task.done .ck{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px rgba(227,182,90,.45)}
+  .task.done .ck svg{opacity:1;transform:scale(1)}
+  .tk{flex:1}
+  .tk .tt{font-family:var(--serif);font-weight:600;font-size:17.5px;letter-spacing:-.01em;color:var(--ice);transition:.25s}
+  .task.done .tk .tt{color:var(--mist-dim);text-decoration:line-through;text-decoration-color:var(--gold-deep)}
+  .tk .ts{font-size:14.5px;color:var(--mist);margin-top:4px}
+  .pin{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--void);background:var(--gold);padding:3px 9px;border-radius:5px;margin-left:9px;font-weight:600;vertical-align:middle}
+
+  /* ---------------- BONUS ---------------- */
+  .bonus{
+    border-radius:20px;border:1px solid var(--line-soft);overflow:hidden;
+    background:
+      radial-gradient(70% 90% at 0% 0%, rgba(116,174,221,.07), transparent 55%),
+      linear-gradient(160deg,#11171E,#0B0F14)
+  }
+  .bonus-top{padding:32px 34px 0}
+  .bonus .rb{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);margin-bottom:14px}
+  .bonus h3{font-family:var(--serif);font-weight:600;font-size:27px;letter-spacing:-.015em;margin-bottom:12px}
+  .bonus>.bonus-top>p{color:var(--mist);font-size:15.5px;max-width:64ch}
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px 34px 8px}
+  .path{background:rgba(255,255,255,.02);border:1px solid var(--line-soft);border-radius:14px;padding:24px}
+  .path .pn{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:8px}
+  .path h5{font-family:var(--serif);font-weight:600;font-size:18.5px;margin-bottom:9px}
+  .path p{font-size:14px;color:var(--mist);margin-bottom:16px}
+  .links{display:flex;flex-direction:column;gap:9px}
+  .links a{
+    display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--ice);
+    text-decoration:none;background:rgba(116,174,221,.06);border:1px solid rgba(116,174,221,.18);border-radius:10px;padding:11px 14px;transition:.18s
+  }
+  .links a:hover{background:rgba(116,174,221,.12);border-color:var(--steel);transform:translateX(3px)}
+  .links a svg{width:14px;height:14px;flex:none;stroke:var(--steel)}
+  .blend{font-size:14px;color:var(--mist);font-style:italic;padding:14px 34px 32px;border-top:1px solid var(--line-soft);margin-top:18px}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{border-top:1px solid var(--line-soft);padding:40px 0 52px;margin-top:24px;background:linear-gradient(180deg,var(--void),#0A0E13)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between}
+  .fsig .nm{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ice)}
+  .fsig .rl{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold);margin-top:3px}
+  .fsig .ct{font-family:var(--mono);font-size:12px;color:var(--mist-dim);margin-top:8px}
+  .fnote{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;line-height:1.7;color:var(--mist-dim);max-width:40ch}
+
+  @media(max-width:680px){
+    .duo,.grid4,.paths{grid-template-columns:1fr}
+    .acc .bd{padding-left:22px}
+    .acc .to{display:none}
+    section{padding:50px 0}
+    .priority-in{padding:30px 24px 26px}
+    .topbar{padding-bottom:40px}
+    .hero{padding-bottom:56px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .flip-in{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="ident">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="nm">OptimaNova AI<span>Executive Coaching</span></span>
+      </div>
+      <span class="live"><span class="blip"></span> Session 02 &middot; Confidential</span>
+    </div>
+
+    <span class="eyebrow">The Director Play</span>
+    <h1 class="lede">He didn't say&nbsp;no.<br>He said <span class="g">not alone.</span></h1>
+    <p class="sub">You are already doing the work of a Director. This is the plan to make the right people see it, and to confirm you are on the ballot <b>before the votes get counted.</b></p>
+
+    <div class="chips">
+      <span class="chip"><b>AD</b> &rarr; <b>Director</b></span>
+      <span class="chip">Governance &amp; Control &middot; Americas</span>
+      <span class="chip">Next move &middot; <b>Tue Jul 21, 3:00 PM ET</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="ribbon">
+  <div class="wrap">One voice is a request. &nbsp;<b>Several voices is a decision.</b></div>
+</div>
+
+<!-- ===== PRIORITY ONE ===== -->
+<section>
+  <div class="wrap">
+    <div class="priority">
+      <div class="priority-in">
+        <div class="ptag"><span class="dot"></span><span>Priority One &middot; do this first</span></div>
+        <h3>Are you on the&nbsp;list?</h3>
+        <p>When you told Paula you wanted the promotion, her first question was the whole game: <em>are you on the long list?</em> And the honest answer is you don't know. You can't run a campaign if you don't know whether you're on the ballot.</p>
+
+        <div class="whybox">
+          <p><b>Getting on the list is a sponsorship gate, not a merit gate.</b> Someone with authority has to nominate you during the window, which likely closed in April or May. If Greg put your name in, 2027 is live. If he didn't, you're building for 2028. Either answer is useful. Not knowing is the only bad option.</p>
+        </div>
+
+        <div class="say">
+          <span class="who">Say this to Paula &middot; she's new and documents everything</span>
+          <q>Help me understand the nomination timeline and where I stand for this cycle.</q>
+        </div>
+
+        <p class="kicker"><b>And if it's 2028?</b> That's the longest runway anyone could ask for. Most people scramble in the final months. You'd have a full year to line up all four advocates and document the two-division scope until <em>not</em> promoting you looks like negligence. A locked 2028 beats a coin-flip 2027.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== THE REALIGNMENT ===== -->
+<section>
+  <div class="wrap">
+    <div class="seclabel">&sect; 02 &nbsp; The Frame</div>
+    <h2 class="h2">It isn't three roles. It's a <em>realignment.</em></h2>
+    <p class="lead">Greg sees three separate things you're juggling. The right frame is one Director-level mandate. Same facts, higher altitude.</p>
+
+    <div class="duo">
+      <div class="card">
+        <span class="tag">The reframe</span>
+        <h4>Head of two divisions is Director by definition</h4>
+        <p>Governance and control is being realigned regionally: one ED in APAC, you in the Americas, and the Americas role is splitting across two divisions. You run one. You're taking on the second. That isn't <em>extending yourself.</em> That is Director scope, today.</p>
+      </div>
+      <div class="card">
+        <span class="tag">The proof</span>
+        <h4>The automation nobody can argue with</h4>
+        <p>You built an Alteryx and Python script that let you absorb audit testing from 27 people single-handedly. That's not doing the job. That's proving you automate and scale. This is your two-minute capability story. Tell it at that altitude.</p>
+      </div>
+    </div>
+
+    <div class="card wide">
+      <span class="tag">The opening</span>
+      <h4>Get your fingerprints on the role definition</h4>
+      <p>Greg's boss is finally defining the governance role after years of you running it undefined and from scratch. That timing is the opening. You know this function better than anyone alive. Take the first pass yourself, define the role <em>and</em> its Director-level classification, before someone hands you a version written by someone who's never done it. The person who shapes the definition controls the narrative. Play chess, not marbles.</p>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== BOARD STATE ===== -->
+<section>
+  <div class="wrap">
+    <div class="seclabel">&sect; 03 &nbsp; Board State</div>
+    <h2 class="h2">Four pieces. <em>One square.</em></h2>
+    <p class="lead">Stop building the perfect case for Greg. Start recruiting the first co-signer. Get one piece to move and the others follow. Tap a card for the play.</p>
+
+    <div class="board-shell">
+      <div class="board-cap">
+        <span class="t">Positioning Map</span>
+        <span class="n">advocates &rarr; the list</span>
+      </div>
+      <svg class="board-svg" viewBox="0 0 760 380" role="img" aria-label="Positioning map: four advocates converging on the promotion list. Michelle is locked; Tom, Paula, and Greg are in progress.">
+        <defs>
+          <radialGradient id="core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#F4D283"/>
+            <stop offset="60%" stop-color="#E3B65A"/>
+            <stop offset="100%" stop-color="#A9802F"/>
+          </radialGradient>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- connectors -->
+        <line class="ln solid" x1="172" y1="104" x2="380" y2="190" stroke="#E3B65A" stroke-width="2"/>
+        <line class="ln dash" x1="588" y1="104" x2="380" y2="190" stroke="#6C7884" stroke-width="2" stroke-dasharray="5 6"/>
+        <line class="ln dash" x1="172" y1="276" x2="380" y2="190" stroke="#6C7884" stroke-width="2" stroke-dasharray="5 6"/>
+        <line class="ln dash" x1="588" y1="276" x2="380" y2="190" stroke="#6C7884" stroke-width="2" stroke-dasharray="5 6"/>
+
+        <!-- center target -->
+        <circle cx="380" cy="190" r="52" fill="url(#core)" filter="url(#glow)"/>
+        <circle cx="380" cy="190" r="52" fill="none" stroke="#F4D283" stroke-width="1" opacity=".5"/>
+        <text x="380" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#0B0F14" font-weight="600">THE LIST</text>
+        <text x="380" y="202" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="15" fill="#0B0F14" font-weight="600">Director</text>
+
+        <!-- nodes -->
+        <!-- Michelle -->
+        <g>
+          <circle cx="150" cy="92" r="30" fill="#161E26" stroke="#62CBA1" stroke-width="1.5"/>
+          <text x="150" y="97" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#ECEFF3" font-weight="600">M</text>
+          <text x="150" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#97A4B1" letter-spacing="1">MICHELLE</text>
+          <text x="150" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#62CBA1" letter-spacing="1.5">LOCKED</text>
+        </g>
+        <!-- Tom -->
+        <g>
+          <circle cx="610" cy="92" r="30" fill="#161E26" stroke="#E3B65A" stroke-width="1.5"/>
+          <text x="610" y="97" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#ECEFF3" font-weight="600">T</text>
+          <text x="610" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#97A4B1" letter-spacing="1">TOM</text>
+          <text x="610" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6C7884" letter-spacing="1.5">ACTIVATE</text>
+        </g>
+        <!-- Paula -->
+        <g>
+          <circle cx="150" cy="288" r="30" fill="#161E26" stroke="#74AEDD" stroke-width="1.5"/>
+          <text x="150" y="293" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#ECEFF3" font-weight="600">P</text>
+          <text x="150" y="338" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#97A4B1" letter-spacing="1">PAULA</text>
+          <text x="150" y="354" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#74AEDD" letter-spacing="1.5">PAPER TRAIL</text>
+        </g>
+        <!-- Greg -->
+        <g>
+          <circle cx="610" cy="288" r="30" fill="#161E26" stroke="#E3B65A" stroke-width="1.5"/>
+          <text x="610" y="293" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#ECEFF3" font-weight="600">G</text>
+          <text x="610" y="338" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#97A4B1" letter-spacing="1">GREG</text>
+          <text x="610" y="354" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6C7884" letter-spacing="1.5">CO-SIGNS</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span class="li"><span class="sw"></span> Locked in</span>
+        <span class="li"><span class="sw dash"></span> Still to move</span>
+        <span class="li">Greg co-signs once the others move.</span>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <!-- Michelle -->
+      <div class="flip" tabindex="0" role="button" aria-label="Michelle, tap for the play">
+        <div class="flip-in">
+          <div class="fc fc-front">
+            <div>
+              <span class="piece">Your strongest piece</span>
+              <div class="aname">Michelle</div>
+              <div class="arole">Head of Sales Support</div>
+              <span class="stat st-won"><span class="d"></span> Already won</span>
+            </div>
+            <span class="turn">Tap for the play
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <div class="fc fc-back">
+            <span class="bl">The Play</span>
+            <div class="bn">Michelle</div>
+            <p>She moved fast because she knows you protect her people, and you've got strong relationships with at least three of her team. She wants someone who guards her people like a mother hen. That's you.</p>
+            <div class="mv"><b>Move</b> Banked. Keep her warm and let her be your first raised hand.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tom -->
+      <div class="flip" tabindex="0" role="button" aria-label="Tom, tap for the play">
+        <div class="flip-in">
+          <div class="fc fc-front">
+            <div>
+              <span class="piece">The fourth voice</span>
+              <div class="aname">Tom</div>
+              <div class="arole">Head, other Americas division</div>
+              <span class="stat st-build"><span class="d"></span> Activate</span>
+            </div>
+            <span class="turn">Tap for the play
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <div class="fc fc-back">
+            <span class="bl">The Play</span>
+            <div class="bn">Tom</div>
+            <p>He runs the second division you're absorbing, which makes him a natural voice at the table. He needs a reason to vouch.</p>
+            <div class="mv"><b>Move</b> Roll out the audit automation you built for Greg onto Tom's side. Deliver the win, earn the advocacy.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paula -->
+      <div class="flip" tabindex="0" role="button" aria-label="Paula, tap for the play">
+        <div class="flip-in">
+          <div class="fc fc-front">
+            <div>
+              <span class="piece">Your record-keeper</span>
+              <div class="aname">Paula</div>
+              <div class="arole">Global Head of Governance</div>
+              <span class="stat st-key"><span class="d"></span> Paper trail</span>
+            </div>
+            <span class="turn">Tap for the play
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <div class="fc fc-back">
+            <span class="bl">The Play</span>
+            <div class="bn">Paula</div>
+            <p>New, process-oriented, and she puts everything in writing and stands behind it. The exact opposite of Greg, which makes her your biggest structural advantage.</p>
+            <div class="mv"><b>Move</b> Show governance strength under the new rulebook. Get your role and your wins documented with her. She's the record Greg won't create.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greg -->
+      <div class="flip" tabindex="0" role="button" aria-label="Greg, tap for the play">
+        <div class="flip-in">
+          <div class="fc fc-front">
+            <div>
+              <span class="piece">The co-signer</span>
+              <div class="aname">Greg</div>
+              <div class="arole">Your manager &middot; ED</div>
+              <span class="stat st-build"><span class="d"></span> Agrees, won't initiate</span>
+            </div>
+            <span class="turn">Tap for the play
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <div class="fc fc-back">
+            <span class="bl">The Play</span>
+            <div class="bn">Greg</div>
+            <p>You're already his lieutenant: his system delegate, you do the work for him, you lead meetings on his behalf. His favorite play is to <em>agree</em>, not to initiate.</p>
+            <div class="mv"><b>Move</b> Don't wait for Greg to champion. Feed one of the other three to lead, and let Greg say "yep, I agree."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<section>
+  <div class="wrap">
+    <div class="seclabel">&sect; 04 &nbsp; The Words</div>
+    <h2 class="h2">What to actually <em>say.</em></h2>
+    <p class="lead">Bees with honey. Lead with curiosity, ask more than you assert, frame even hard news positively. Open each for the exact wording.</p>
+
+    <details class="acc">
+      <summary><span class="ix">01</span><span class="stt">Confirm whether you're on the list</span><span class="to">to Paula</span><span class="pm"></span></summary>
+      <div class="bd">
+        <p>Clean, fair, process-framed. It doesn't put her on the spot and it gets you the one fact everything depends on.</p>
+        <div class="saybox"><span class="who">Say</span><q>Help me understand the nomination timeline and where I stand for this cycle. I want to make sure I'm doing the right things at the right moments.</q></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="ix">02</span><span class="stt">Pin down what "more deserving" means</span><span class="to">to Greg</span><span class="pm"></span></summary>
+      <div class="bd">
+        <p>He let it slip and you let it pass. You can't close a gap you can't see. Ask with curiosity, not defensiveness.</p>
+        <div class="saybox"><span class="who">Say</span><q>When you mentioned others being more deserving, help me understand what specifically separates them. What would you want to see me demonstrate?</q></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="ix">03</span><span class="stt">Create the paper trail Greg won't</span><span class="to">in writing</span><span class="pm"></span></summary>
+      <div class="bd">
+        <p>He avoids writing anything down and insists on in-person one-to-ones. So you document it for him, gently, by folding his words into your year-end review.</p>
+        <div class="saybox"><span class="who">Review language</span><q>Greg and I had a great conversation about my path to Director, where he mentioned 2027.</q></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="ix">04</span><span class="stt">Turn an advocate into a raised hand</span><span class="to">to Michelle / Tom</span><span class="pm"></span></summary>
+      <div class="bd">
+        <p>You don't need all four at once. You need the first domino, the person who says it out loud at the table so the others find it easy to agree.</p>
+        <div class="saybox"><span class="who">Say</span><q>You've seen what I'm carrying across both divisions. If my name comes up this cycle, I'd value you being willing to say it should be on the list.</q></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== FRAMEWORKS ===== -->
+<section>
+  <div class="wrap">
+    <div class="seclabel">&sect; 05 &nbsp; In Your Pocket</div>
+    <h2 class="h2">Frameworks to <em>keep close.</em></h2>
+    <p class="lead">The reminders that pull you out of "I'm right about the system" and back into "I'm making my next move."</p>
+
+    <details class="acc">
+      <summary><span class="fwmark">&#9670;</span><span class="stt">Effort isn't impact</span><span class="pm"></span></summary>
+      <div class="bd"><p class="fwtext">A hamster in a wheel is running, but it's going nowhere. <b>The roles only count if Greg sees the impact, not the activity.</b> Every conversation should translate what you do into what it changes.</p></div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="fwmark">&#9670;</span><span class="stt">Ambiguity is where promotions go to die</span><span class="pm"></span></summary>
+      <div class="bd"><p class="fwtext">Greg lives in vague timelines. <b>You don't have to jack him up for an answer, you reflect his words back in writing</b> until the ambiguity has nowhere to hide.</p></div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="fwmark">&#9670;</span><span class="stt">One voice is a request, several is a decision</span><span class="pm"></span></summary>
+      <div class="bd"><p class="fwtext">Your four reporting lines are four potential sponsors. <b>The job isn't to convince Greg harder. It's to get the others standing next to him.</b></p></div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="fwmark">&#9670;</span><span class="stt">Lead, don't fight (the succession read)</span><span class="pm"></span></summary>
+      <div class="bd"><p class="fwtext">Positioning yourself as the retiring head's successor was smart chess, and you handled the diversity dynamic with grace. But <b>don't fight for that seat. The realignment alone makes you Director.</b> Keep the relationship warm, put your real chips on the scope you already own.</p></div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="fwmark">&#9670;</span><span class="stt">Build the environment before you get the title</span><span class="pm"></span></summary>
+      <div class="bd"><p class="fwtext">The shift from individual contributor to environment-builder, delegating, leveraging others, building systems, is exactly what signals you're ready. <b>The most successful people create that environment first, then get to leadership.</b> Your wife's blueprint: people run through walls for her because she cares about them over the work.</p></div>
+    </details>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== CHECKLIST ===== -->
+<section>
+  <div class="wrap">
+    <div class="seclabel">&sect; 06 &nbsp; Before Session 3</div>
+    <h2 class="h2">One fact, then <em>the moves.</em></h2>
+    <p class="lead">Don't try to do five things at once. Pick your first domino and go. Tap to check off.</p>
+
+    <div class="prog">
+      <div class="track"><div class="fill" id="pfill"></div></div>
+      <span class="pct" id="ppct">0 / 6</span>
+    </div>
+
+    <div id="checklist">
+      <div class="task" tabindex="0" role="checkbox" aria-checked="false">
+        <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div class="tk"><div class="tt">Find out if you're on the long list <span class="pin">Start here</span></div><div class="ts">Ask Paula, framed as a clean process question. Everything else depends on this answer.</div></div>
+      </div>
+      <div class="task" tabindex="0" role="checkbox" aria-checked="false">
+        <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div class="tk"><div class="tt">Take the first pass on the role definition</div><div class="ts">Draft the one-pager defining the role and its Director-level classification. Bring it to Session 3.</div></div>
+      </div>
+      <div class="task" tabindex="0" role="checkbox" aria-checked="false">
+        <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div class="tk"><div class="tt">Activate Tom</div><div class="ts">Roll out the audit automation on his side to build his advocacy.</div></div>
+      </div>
+      <div class="task" tabindex="0" role="checkbox" aria-checked="false">
+        <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div class="tk"><div class="tt">Lock Paula into the documented cadence</div><div class="ts">Use your biweekly or monthly touch-bases to get role expectations and wins in writing.</div></div>
+      </div>
+      <div class="task" tabindex="0" role="checkbox" aria-checked="false">
+        <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div class="tk"><div class="tt">Pin down "more deserving"</div><div class="ts">Next Greg conversation: what specifically separates them, and what do you need to demonstrate?</div></div>
+      </div>
+      <div class="task" tabindex="0" role="checkbox" aria-checked="false">
+        <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div class="tk"><div class="tt">Package the audit automation story</div><div class="ts">The two-minute version of absorbing 27 people's testing through automation. Director-level proof.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== BONUS ===== -->
+<section>
+  <div class="wrap">
+    <div class="bonus">
+      <div class="bonus-top">
+        <div class="rb">As promised &middot; off the record</div>
+        <h3>Two paths into executive coaching</h3>
+        <p>You asked how your wife gets on the path. With her background, senior merchandise manager, top three at a national retailer, the kind of leader people quit other jobs to follow, she already has the hardest thing to manufacture: real leadership credibility and a track record of developing people. Here are two ways in.</p>
+      </div>
+      <div class="paths">
+        <div class="path">
+          <div class="pn">Path 01</div>
+          <h5>The credential route</h5>
+          <p>A formal certification gives her structure, a methodology, and a credential companies recognize. The gold standard is an ICF-accredited program: complete the training hours, log coaching hours, earn the credential (ACC, then PCC). Best if she wants to coach inside organizations or contract with firms.</p>
+          <div class="links">
+            <a href="https://coachingfederation.org/credentials-and-standards" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10 14L21 3M21 3h-7M21 3v7M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"/></svg> ICF Credentials &amp; Standards</a>
+            <a href="https://centerforexecutivecoaching.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10 14L21 3M21 3h-7M21 3v7M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"/></svg> Center for Executive Coaching</a>
+            <a href="https://www.coachu.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10 14L21 3M21 3h-7M21 3v7M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"/></svg> CoachU</a>
+          </div>
+        </div>
+        <div class="path">
+          <div class="pn">Path 02</div>
+          <h5>The practitioner route</h5>
+          <p>She starts coaching from her experience now, mentoring rising managers, advising founders, leading workshops, builds testimonials and proof of impact, and layers in certification as she goes. Her retail leadership story is the differentiator. She ran a top-three function and built teams people were loyal to. Those are the receipts.</p>
+          <div class="links">
+            <a href="https://coachingfederation.org/about/experience-coaching" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10 14L21 3M21 3h-7M21 3v7M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"/></svg> What coaching is &middot; ICF</a>
+            <a href="https://hbr.org/2009/01/what-can-coaches-do-for-you" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10 14L21 3M21 3h-7M21 3v7M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"/></svg> HBR &middot; What coaches do</a>
+          </div>
+        </div>
+      </div>
+      <p class="blend">Most successful coaches blend the two: start from experience, get credentialed for credibility, let the reputation compound. The credential opens doors; the track record keeps them open. Happy to point her toward specific ICF-accredited programs once she picks a lane.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fsig">
+      <div class="nm">Joe Paul</div>
+      <div class="rl">Founder &amp; CEO &middot; OptimaNova AI</div>
+      <div class="ct">Your coach &middot; 202-553-7718</div>
+    </div>
+    <div class="fnote">Prepared for Neal as a working companion between sessions. Confidential. The plan is yours to run, one move at a time. Next session: Tuesday, July 21, 3:00 PM ET.</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.flip').forEach(function(c){
+    function t(){ c.classList.toggle('open'); }
+    c.addEventListener('click', t);
+    c.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t(); } });
+  });
+
+  var tasks = document.querySelectorAll('#checklist .task');
+  var fill = document.getElementById('pfill');
+  var pct = document.getElementById('ppct');
+  function refresh(){
+    var done = document.querySelectorAll('#checklist .task.done').length;
+    fill.style.width = (done / tasks.length * 100) + '%';
+    pct.textContent = done + ' / ' + tasks.length;
+  }
+  tasks.forEach(function(t){
+    function go(){ t.classList.toggle('done'); t.setAttribute('aria-checked', t.classList.contains('done')); refresh(); }
+    t.addEventListener('click', go);
+    t.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+  });
+
+  // draw connector lines on first view
+  var board = document.querySelector('.board-svg');
+  if(board && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.board-svg .ln').forEach(function(l){
+      var len = l.getTotalLength();
+      l.style.strokeDasharray = l.classList.contains('dash') ? '5 6' : len;
+      if(!l.classList.contains('dash')){ l.style.strokeDashoffset = len; }
+    });
+    var io = new IntersectionObserver(function(ent){
+      ent.forEach(function(e){
+        if(e.isIntersecting){
+          document.querySelectorAll('.board-svg .ln.solid').forEach(function(l){
+            l.style.transition = 'stroke-dashoffset 1.1s ease';
+            l.style.strokeDashoffset = '0';
+          });
+          io.disconnect();
+        }
+      });
+    },{threshold:.4});
+    io.observe(board);
+  }
+</script>
+
+</body>
+</html>
